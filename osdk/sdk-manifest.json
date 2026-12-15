@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-353-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3530",
+  "ontologySha256": "1a5f39cb2baf3251684659e2292e815b2cd679151fea3b91ee2f7b461325cf30",
+  "ontologyMetadataSha256": "3c8191c5cd0d0639089980e4034fc46188d8f53c009d734f93080c30d8eadca7",
+  "sdkTreeSha256": "79640f2ac84725af5d6b30c3edb3659b987f880cc6ae9f208397e65a06b1d93b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3834a21755dc7f2ec1061e0db13696df5e6caa87757ee7c0b99e524e2f9a9952"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "86068dcf169a1f5a9ca1a2a7f66977661556a2b6d698575b743d13d4382c32bd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "46475c7b214021a3695e92182158fa9c7a8c7f8f3ef08a1d8732c66cbd964c59"
+    },
+    {
+      "path": "sdk/ontology/actions/captureTelemetryReading.ts",
+      "sha256": "6a616feed2ab393e20a949b18d6824d214782a16bdb402ac091d6c6bcb4c8edc"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchProvisioningOrder.ts",
+      "sha256": "94ceba9d49276df744012d3d53f7545189c2a48e47a8f8e0076cb203e411703f"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateSafetyGate.ts",
+      "sha256": "d90843f6884da7507931c06cd640e971929e9ebde77f012549eec9d16c2582cf"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateThermalSuspension.ts",
+      "sha256": "2f1cf26112aba8eddd96a2d00251585032ef9b387d976d979dcd720063b04e50"
+    },
+    {
+      "path": "sdk/ontology/actions/recordMeterVerification.ts",
+      "sha256": "0345885801ec514e79d75c5d203b781ca45f5777ede06fe62bb5642aad1dd780"
+    },
+    {
+      "path": "sdk/ontology/actions/registerThermalSupplyAccount.ts",
+      "sha256": "1a34a97faa3758125dd1edbbe4c9d5c30581d22504fe29da90bb11704d12c46d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4a8f5a375c5481558329e326110fba334c77f17c460e74c4d6b0815bfd20d226"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "33d43524cc8d53a440e988defb2d254a9c0155c6389a2a84910a165d7710ff56"
+    },
+    {
+      "path": "sdk/ontology/objects/MeterVerificationRecord.ts",
+      "sha256": "105a4d802582c603026584403e88e28e48a380db72b5f89ae0da401724e67164"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGateEvaluation.ts",
+      "sha256": "f03b2103ce91d91f625faf68d4b4e3e75edc295ee74ed093d771521f53ed0dcd"
+    },
+    {
+      "path": "sdk/ontology/objects/ThermalProvisioningOrder.ts",
+      "sha256": "5d6a1ce55133e23b30d6ec8eb540cd1bf40dbcfe4919f72dec7098b8c62354b2"
+    },
+    {
+      "path": "sdk/ontology/objects/ThermalSupplyAccount.ts",
+      "sha256": "70c842a9f21b16e9a0759df3d4d5b32f4a06b7c4735f7c26cef1ada7eb642b40"
+    },
+    {
+      "path": "sdk/ontology/objects/ThermalSuspensionRecord.ts",
+      "sha256": "4b2d456c4585e8982530341878ce677dda86f44da45c3beb69a133645e8e5360"
+    },
+    {
+      "path": "sdk/ontology/objects/ThermalTelemetryReading.ts",
+      "sha256": "6ea2ddf84447c06cc7090635a4f60ccdbec954fb82acc71adfb06818c3b87de0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

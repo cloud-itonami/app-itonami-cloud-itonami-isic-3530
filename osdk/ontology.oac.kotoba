@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3530
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.steamchilledwaterdistribution.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3530")
+  (:iri-base "https://itonami.cloud/ns/steam-chilled-water-distribution#")
+
+  (class :steam-chilled-water-distribution/ThermalSupplyAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:steam-chilled-water-distribution/DomainGovernedArtifact])
+    (:primary-key :steam-chilled-water-distribution/accountId)
+    (:required [:steam-chilled-water-distribution/accountId :steam-chilled-water-distribution/accountName :steam-chilled-water-distribution/serviceClass :steam-chilled-water-distribution/isCriticalInfrastructure :steam-chilled-water-distribution/intakeDate :steam-chilled-water-distribution/activeStatus])
+    (:invariant "No ThermalSuspensionRecord may be finalized unless all linked SafetyGateEvaluation records have evaluationResult=true or overrideAuthorized=")
+    (:meaning "Governor"))
+
+  (class :steam-chilled-water-distribution/MeterVerificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:steam-chilled-water-distribution/DomainGovernedArtifact])
+    (:primary-key :steam-chilled-water-distribution/verificationId)
+    (:required [:steam-chilled-water-distribution/verificationId :steam-chilled-water-distribution/meterSerial :steam-chilled-water-distribution/verificationDate :steam-chilled-water-distribution/accuracyPercent :steam-chilled-water-distribution/passed :steam-chilled-water-distribution/nextVerificationDue :steam-chilled-water-distribution/accountId])
+    (:invariant "ThermalSupplyAccount.isCriticalInfrastructure=true SHALL NOT permit automatic ThermalSuspensionRecord creation without a linked SafetyGateEv")
+    (:meaning "Invariant"))
+
+  (class :steam-chilled-water-distribution/ThermalProvisioningOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:steam-chilled-water-distribution/DomainGovernedArtifact])
+    (:primary-key :steam-chilled-water-distribution/orderId)
+    (:required [:steam-chilled-water-distribution/orderId :steam-chilled-water-distribution/requestedVolumeM3 :steam-chilled-water-distribution/requestedPressureBar :steam-chilled-water-distribution/provisioningDate :steam-chilled-water-distribution/dispatched :steam-chilled-water-distribution/safetyReviewRequired :steam-chilled-water-distribution/accountId])
+    (:invariant "A MeterVerificationRecord.nextVerificationDue must be within 365 days of verificationDate; expired verifications block new ThermalProvisioni")
+    (:meaning "Lifecycle"))
+
+  (class :steam-chilled-water-distribution/ThermalSuspensionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:steam-chilled-water-distribution/DomainGovernedArtifact])
+    (:primary-key :steam-chilled-water-distribution/suspensionId)
+    (:required [:steam-chilled-water-distribution/suspensionId :steam-chilled-water-distribution/suspensionReason :steam-chilled-water-distribution/lifeSupportClearance :steam-chilled-water-distribution/suspensionDate :steam-chilled-water-distribution/reconnectionEligible :steam-chilled-water-distribution/safetyGatePassed :steam-chilled-water-distribution/accountId])
+    (:invariant "Every ThermalProvisioningOrder.dispatched=true transition must produce an immutable audit entry with evaluatorId and evaluationTimestamp.")
+    (:meaning "Audit"))
+
+  (class :steam-chilled-water-distribution/ThermalTelemetryReading
+    (:extends [:kotoba/Resource])
+    (:implements [:steam-chilled-water-distribution/DomainGovernedArtifact])
+    (:primary-key :steam-chilled-water-distribution/readingId)
+    (:required [:steam-chilled-water-distribution/readingId :steam-chilled-water-distribution/sensorId :steam-chilled-water-distribution/temperatureCelsius :steam-chilled-water-distribution/pressureBar :steam-chilled-water-distribution/flowRateM3PerHour :steam-chilled-water-distribution/readingTimestamp :steam-chilled-water-distribution/orderId])
+    (:invariant "ThermalTelemetryReading.readingTimestamp values for a given sensorId must be monotonically increasing; gaps exceeding 60 minutes trigger an")
+    (:meaning "Invariant"))
+
+  (class :steam-chilled-water-distribution/SafetyGateEvaluation
+    (:extends [:kotoba/Resource])
+    (:implements [:steam-chilled-water-distribution/DomainGovernedArtifact])
+    (:primary-key :steam-chilled-water-distribution/evaluationId)
+    (:required [:steam-chilled-water-distribution/evaluationId :steam-chilled-water-distribution/gateType :steam-chilled-water-distribution/evaluationResult :steam-chilled-water-distribution/evaluatorId :steam-chilled-water-distribution/evaluationTimestamp :steam-chilled-water-distribution/overrideAuthorized :steam-chilled-water-distribution/suspensionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An evaluation record for hard safety gates that prevent disconnection of critical infrastructure, including life-support and emergency-service checks."))
+
+  (relation :steam-chilled-water-distribution/accountHasMeterVerification
+    (:from :steam-chilled-water-distribution/ThermalSupplyAccount)
+    (:to :steam-chilled-water-distribution/MeterVerificationRecord)
+    (:foreign-key :steam-chilled-water-distribution/accountId))
+
+  (relation :steam-chilled-water-distribution/accountHasProvisioningOrder
+    (:from :steam-chilled-water-distribution/ThermalSupplyAccount)
+    (:to :steam-chilled-water-distribution/ThermalProvisioningOrder)
+    (:foreign-key :steam-chilled-water-distribution/accountId))
+
+  (relation :steam-chilled-water-distribution/accountHasSuspensionRecord
+    (:from :steam-chilled-water-distribution/ThermalSupplyAccount)
+    (:to :steam-chilled-water-distribution/ThermalSuspensionRecord)
+    (:foreign-key :steam-chilled-water-distribution/accountId))
+
+  (relation :steam-chilled-water-distribution/provisioningOrderGeneratesTelemetry
+    (:from :steam-chilled-water-distribution/ThermalProvisioningOrder)
+    (:to :steam-chilled-water-distribution/ThermalTelemetryReading)
+    (:foreign-key :steam-chilled-water-distribution/orderId))
+
+  (relation :steam-chilled-water-distribution/suspensionRequiresSafetyEvaluation
+    (:from :steam-chilled-water-distribution/ThermalSuspensionRecord)
+    (:to :steam-chilled-water-distribution/SafetyGateEvaluation)
+    (:foreign-key :steam-chilled-water-distribution/suspensionId))
+
+  (action :steam-chilled-water-distribution/register-thermal-supply-account
+    (:target :steam-chilled-water-distribution/ThermalSupplyAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new thermal supply account for a customer, setting service class and critical-infrastructure designation."))
+
+  (action :steam-chilled-water-distribution/dispatch-provisioning-order
+    (:target :steam-chilled-water-distribution/ThermalProvisioningOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a thermal provisioning order to the distribution network after safety review clearance."))
+
+  (action :steam-chilled-water-distribution/initiate-thermal-suspension
+    (:target :steam-chilled-water-distribution/ThermalSuspensionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation."))
+
+  (action :steam-chilled-water-distribution/record-meter-verification
+    (:target :steam-chilled-water-distribution/MeterVerificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a meter inspection and calibration result for a thermal supply point."))
+
+  (action :steam-chilled-water-distribution/evaluate-safety-gate
+    (:target :steam-chilled-water-distribution/SafetyGateEvaluation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform or record a hard safety gate evaluation for life-support or critical-infrastructure clearance."))
+
+  (action :steam-chilled-water-distribution/capture-telemetry-reading
+    (:target :steam-chilled-water-distribution/ThermalTelemetryReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a new telemetry data point from the distribution network sensors."))
+
+)

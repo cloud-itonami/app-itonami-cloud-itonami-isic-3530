@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ThermalSupplyAccount } from './ThermalSupplyAccount.js';
-import type { ThermalTelemetryReading } from './ThermalTelemetryReading.js';
+import type { Isic3530ConceptNode } from './Isic3530ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ThermalProvisioningOrder {
+export namespace Isic3530CrosswalkEdge {
   export type PropertyKeys =
-    | 'accountId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispatched'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'orderId'
-    | 'provisioningDate'
-    | 'requestedPressureBar'
-    | 'requestedVolumeM3'
-    | 'safetyReviewRequired'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly account: $SingleLinkAccessor<ThermalSupplyAccount>;
-    readonly telemetryReadings: ThermalTelemetryReading.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3530ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +58,9 @@ export namespace ThermalProvisioningOrder {
     /**
      *   property status: active
      *
-     *   display name: 'Dispatched'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispatched: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace ThermalProvisioningOrder {
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'MappingRelation'
      */
-    readonly orderId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisioningDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provisioningDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedPressureBar'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedPressureBar: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedVolumeM3'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requestedVolumeM3: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyReviewRequired'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly safetyReviewRequired: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ThermalProvisioningOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ThermalProvisioningOrder, ThermalProvisioningOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3530CrosswalkEdge, Isic3530CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThermalProvisioningOrder.Props = keyof ThermalProvisioningOrder.Props,
-  > = $Osdk.Instance<ThermalProvisioningOrder, OPTIONS, K>;
+    K extends keyof Isic3530CrosswalkEdge.Props = keyof Isic3530CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3530CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThermalProvisioningOrder.Props = keyof ThermalProvisioningOrder.Props,
+    K extends keyof Isic3530CrosswalkEdge.Props = keyof Isic3530CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ThermalProvisioningOrder extends $ObjectTypeDefinition {
+export interface Isic3530CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ThermalProvisioningOrder';
-  primaryKeyApiName: 'orderId';
+  apiName: 'Isic3530CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ThermalProvisioningOrder.ObjectSet;
-    props: ThermalProvisioningOrder.Props;
-    linksType: ThermalProvisioningOrder.Links;
-    strictProps: ThermalProvisioningOrder.StrictProps;
-    requiredProps: 'orderId';
-    apiName: 'ThermalProvisioningOrder';
-    description: 'An order to provision steam or chilled-water supply to a thermal supply account, including volume, pressure, and duration parameters.';
-    displayName: 'Thermal Provisioning Order';
+    objectSet: Isic3530CrosswalkEdge.ObjectSet;
+    props: Isic3530CrosswalkEdge.Props;
+    linksType: Isic3530CrosswalkEdge.Links;
+    strictProps: Isic3530CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3530CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3530 concepts to external registries.';
+    displayName: 'ISIC-3530 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface ThermalProvisioningOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      account: $ObjectMetadata.Link<ThermalSupplyAccount, false>;
-      telemetryReadings: $ObjectMetadata.Link<ThermalTelemetryReading, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3530ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'CanonicalTargetId'
        */
-      accountId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +193,9 @@ export interface ThermalProvisioningOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Dispatched'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface ThermalProvisioningOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'MappingRelation'
        */
-      orderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisioningDate'
+       *   display name: 'OntologyVerificationState'
        */
-      provisioningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedPressureBar'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedPressureBar: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedVolumeM3'
+       *   display name: 'TargetConceptCode'
        */
-      requestedVolumeM3: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyReviewRequired'
+       *   display name: 'TargetSchemeCode'
        */
-      safetyReviewRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ThermalProvisioningOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ThermalProvisioningOrder';
+    rid: 'ri.Isic3530CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'orderId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ThermalProvisioningOrder = {
+export const Isic3530CrosswalkEdge = {
   type: 'object',
-  apiName: 'ThermalProvisioningOrder',
+  apiName: 'Isic3530CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ThermalProvisioningOrder',
+    rid: 'ri.Isic3530CrosswalkEdge',
   },
-} satisfies ThermalProvisioningOrder & { internalDoNotUseMetadata: { rid: string } } as ThermalProvisioningOrder;
+} satisfies Isic3530CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3530CrosswalkEdge;

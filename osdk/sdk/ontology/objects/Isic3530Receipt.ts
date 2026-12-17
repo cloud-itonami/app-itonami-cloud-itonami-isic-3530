@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ThermalProvisioningOrder } from './ThermalProvisioningOrder.js';
+import type { Isic3530SchemeEntry } from './Isic3530SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ThermalTelemetryReading {
+export namespace Isic3530Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flowRateM3PerHour'
     | 'governanceStatus'
-    | 'orderId'
-    | 'pressureBar'
-    | 'readingId'
-    | 'readingTimestamp'
-    | 'sensorId'
-    | 'temperatureCelsius'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly provisioningOrder: $SingleLinkAccessor<ThermalProvisioningOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3530SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,51 +64,45 @@ export namespace ThermalTelemetryReading {
     /**
      *   property status: active
      *
-     *   display name: 'FlowRateM3PerHour'
-     */
-    readonly flowRateM3PerHour: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PressureBar'
+     *   display name: 'ReceiptId'
      */
-    readonly pressureBar: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly readingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadingTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly readingTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sensorId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TemperatureCelsius'
+     *   display name: 'StorageBackend'
      */
-    readonly temperatureCelsius: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ThermalTelemetryReading {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ThermalTelemetryReading, ThermalTelemetryReading.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3530Receipt, Isic3530Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThermalTelemetryReading.Props = keyof ThermalTelemetryReading.Props,
-  > = $Osdk.Instance<ThermalTelemetryReading, OPTIONS, K>;
+    K extends keyof Isic3530Receipt.Props = keyof Isic3530Receipt.Props,
+  > = $Osdk.Instance<Isic3530Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThermalTelemetryReading.Props = keyof ThermalTelemetryReading.Props,
+    K extends keyof Isic3530Receipt.Props = keyof Isic3530Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ThermalTelemetryReading extends $ObjectTypeDefinition {
+export interface Isic3530Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ThermalTelemetryReading';
-  primaryKeyApiName: 'readingId';
+  apiName: 'Isic3530Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ThermalTelemetryReading.ObjectSet;
-    props: ThermalTelemetryReading.Props;
-    linksType: ThermalTelemetryReading.Links;
-    strictProps: ThermalTelemetryReading.StrictProps;
-    requiredProps: 'readingId';
-    apiName: 'ThermalTelemetryReading';
-    description: 'A telemetry data point recording temperature, pressure, flow rate, or heat-recovery metrics from the distribution network.';
-    displayName: 'Thermal Telemetry Reading';
+    objectSet: Isic3530Receipt.ObjectSet;
+    props: Isic3530Receipt.Props;
+    linksType: Isic3530Receipt.Links;
+    strictProps: Isic3530Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3530Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3530.';
+    displayName: 'ISIC-3530 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ThermalTelemetryReading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      provisioningOrder: $ObjectMetadata.Link<ThermalProvisioningOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3530SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'readingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,51 +199,45 @@ export interface ThermalTelemetryReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowRateM3PerHour'
-       */
-      flowRateM3PerHour: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'OntologyVerificationState'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PressureBar'
+       *   display name: 'ReceiptId'
        */
-      pressureBar: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      readingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingTimestamp'
+       *   display name: 'RootCid'
        */
-      readingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorId'
+       *   display name: 'SchemeEntryId'
        */
-      sensorId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TemperatureCelsius'
+       *   display name: 'StorageBackend'
        */
-      temperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ThermalTelemetryReading extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ThermalTelemetryReading';
+    rid: 'ri.Isic3530Receipt';
     status: 'ACTIVE';
-    titleProperty: 'readingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ThermalTelemetryReading = {
+export const Isic3530Receipt = {
   type: 'object',
-  apiName: 'ThermalTelemetryReading',
+  apiName: 'Isic3530Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'readingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ThermalTelemetryReading',
+    rid: 'ri.Isic3530Receipt',
   },
-} satisfies ThermalTelemetryReading & { internalDoNotUseMetadata: { rid: string } } as ThermalTelemetryReading;
+} satisfies Isic3530Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3530Receipt;

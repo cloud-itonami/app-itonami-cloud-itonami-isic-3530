@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,296 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objThermalSupplyAccount = defineObject({
-  apiName: "ThermalSupplyAccount",
-  displayName: "Thermal Supply Account",
-  pluralDisplayName: "Thermal Supply Accounts",
-  description: "A customer account for steam or chilled-water distribution service under ISIC 3530, tracking intake status, service class, and critical-infrastructure designation.",
-  primaryKeyPropertyApiName: "accountId",
-  titlePropertyApiName: "accountId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIsic3530SchemeEntry = defineObject({
+  apiName: "Isic3530SchemeEntry",
+  displayName: "ISIC-3530 Scheme Entry",
+  pluralDisplayName: "ISIC-3530 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-3530).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    accountId: str(),
-    accountName: str(),
-    serviceClass: str(),
-    isCriticalInfrastructure: bool(),
-    intakeDate: ts(),
-    activeStatus: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMeterVerificationRecord = defineObject({
-  apiName: "MeterVerificationRecord",
-  displayName: "Meter Verification Record",
-  pluralDisplayName: "Meter Verification Records",
-  description: "A record of meter inspection, calibration, and accuracy verification for a thermal supply point.",
-  primaryKeyPropertyApiName: "verificationId",
-  titlePropertyApiName: "verificationId",
+export const objIsic3530ConceptNode = defineObject({
+  apiName: "Isic3530ConceptNode",
+  displayName: "ISIC-3530 Concept Node",
+  pluralDisplayName: "ISIC-3530 Concept Nodes",
+  description: "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    verificationId: str(),
-    meterSerial: str(),
-    verificationDate: ts(),
-    accuracyPercent: dbl(),
-    passed: bool(),
-    nextVerificationDue: ts(),
-    accountId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objThermalProvisioningOrder = defineObject({
-  apiName: "ThermalProvisioningOrder",
-  displayName: "Thermal Provisioning Order",
-  pluralDisplayName: "Thermal Provisioning Orders",
-  description: "An order to provision steam or chilled-water supply to a thermal supply account, including volume, pressure, and duration parameters.",
-  primaryKeyPropertyApiName: "orderId",
-  titlePropertyApiName: "orderId",
+export const objIsic3530CrosswalkEdge = defineObject({
+  apiName: "Isic3530CrosswalkEdge",
+  displayName: "ISIC-3530 Crosswalk Edge",
+  pluralDisplayName: "ISIC-3530 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISIC-3530 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    orderId: str(),
-    requestedVolumeM3: dbl(),
-    requestedPressureBar: dbl(),
-    provisioningDate: ts(),
-    dispatched: bool(),
-    safetyReviewRequired: bool(),
-    accountId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objThermalSuspensionRecord = defineObject({
-  apiName: "ThermalSuspensionRecord",
-  displayName: "Thermal Suspension Record",
-  pluralDisplayName: "Thermal Suspension Records",
-  description: "A record of thermal supply suspension or disconnection, including safety gate evaluation and life-support clearance checks.",
-  primaryKeyPropertyApiName: "suspensionId",
-  titlePropertyApiName: "suspensionId",
+export const objIsic3530Receipt = defineObject({
+  apiName: "Isic3530Receipt",
+  displayName: "ISIC-3530 Yataverse Receipt",
+  pluralDisplayName: "ISIC-3530 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISIC-3530.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    suspensionId: str(),
-    suspensionReason: str(),
-    lifeSupportClearance: bool(),
-    suspensionDate: ts(),
-    reconnectionEligible: bool(),
-    safetyGatePassed: bool(),
-    accountId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objThermalTelemetryReading = defineObject({
-  apiName: "ThermalTelemetryReading",
-  displayName: "Thermal Telemetry Reading",
-  pluralDisplayName: "Thermal Telemetry Readings",
-  description: "A telemetry data point recording temperature, pressure, flow rate, or heat-recovery metrics from the distribution network.",
-  primaryKeyPropertyApiName: "readingId",
-  titlePropertyApiName: "readingId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    readingId: str(),
-    sensorId: str(),
-    temperatureCelsius: dbl(),
-    pressureBar: dbl(),
-    flowRateM3PerHour: dbl(),
-    readingTimestamp: ts(),
-    orderId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSafetyGateEvaluation = defineObject({
-  apiName: "SafetyGateEvaluation",
-  displayName: "Safety Gate Evaluation",
-  pluralDisplayName: "Safety Gate Evaluations",
-  description: "An evaluation record for hard safety gates that prevent disconnection of critical infrastructure, including life-support and emergency-service checks.",
-  primaryKeyPropertyApiName: "evaluationId",
-  titlePropertyApiName: "evaluationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    evaluationId: str(),
-    gateType: str(),
-    evaluationResult: bool(),
-    evaluatorId: str(),
-    evaluationTimestamp: ts(),
-    overrideAuthorized: bool(),
-    suspensionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkAccountHasMeterVerification = defineLink({
-  apiName: "accountHasMeterVerification",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objThermalSupplyAccount,
+    object: objIsic3530SchemeEntry,
     metadata: {
-      apiName: "meterVerifications",
-      displayName: "meterVerifications",
-      pluralDisplayName: "meterVerifications",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMeterVerificationRecord,
+    object: objIsic3530ConceptNode,
     metadata: {
-      apiName: "account",
-      displayName: "account",
-      pluralDisplayName: "account",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "accountId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkAccountHasProvisioningOrder = defineLink({
-  apiName: "accountHasProvisioningOrder",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objThermalSupplyAccount,
+    object: objIsic3530ConceptNode,
     metadata: {
-      apiName: "provisioningOrders",
-      displayName: "provisioningOrders",
-      pluralDisplayName: "provisioningOrders",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objThermalProvisioningOrder,
+    object: objIsic3530CrosswalkEdge,
     metadata: {
-      apiName: "account",
-      displayName: "account",
-      pluralDisplayName: "account",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "accountId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkAccountHasSuspensionRecord = defineLink({
-  apiName: "accountHasSuspensionRecord",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objThermalSupplyAccount,
+    object: objIsic3530SchemeEntry,
     metadata: {
-      apiName: "suspensionRecords",
-      displayName: "suspensionRecords",
-      pluralDisplayName: "suspensionRecords",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objThermalSuspensionRecord,
+    object: objIsic3530Receipt,
     metadata: {
-      apiName: "account",
-      displayName: "account",
-      pluralDisplayName: "account",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "accountId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkProvisioningOrderGeneratesTelemetry = defineLink({
-  apiName: "provisioningOrderGeneratesTelemetry",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isic3530ToRepositoryAnchor",
   one: {
-    object: objThermalProvisioningOrder,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "telemetryReadings",
-      displayName: "telemetryReadings",
-      pluralDisplayName: "telemetryReadings",
+      apiName: "isic3530GovernedRecords",
+      displayName: "isic3530GovernedRecords",
+      pluralDisplayName: "isic3530GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objThermalTelemetryReading,
+    object: objIsic3530SchemeEntry,
     metadata: {
-      apiName: "provisioningOrder",
-      displayName: "provisioningOrder",
-      pluralDisplayName: "provisioningOrder",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "orderId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSuspensionRequiresSafetyEvaluation = defineLink({
-  apiName: "suspensionRequiresSafetyEvaluation",
+export const linkToCanonicalParent = defineLink({
+  apiName: "isic3530ToCanonicalParent",
   one: {
-    object: objThermalSuspensionRecord,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "safetyEvaluations",
-      displayName: "safetyEvaluations",
-      pluralDisplayName: "safetyEvaluations",
+      apiName: "isic3530SchemeItems",
+      displayName: "isic3530SchemeItems",
+      pluralDisplayName: "isic3530SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSafetyGateEvaluation,
+    object: objIsic3530SchemeEntry,
     metadata: {
-      apiName: "suspensionRecord",
-      displayName: "suspensionRecord",
-      pluralDisplayName: "suspensionRecord",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "suspensionId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterThermalSupplyAccount = defineCreateObjectAction({
-  objectType: objThermalSupplyAccount,
-  apiName: "register-thermal-supply-account",
-  displayName: "Register Thermal Supply Account",
-  description: "Create a new thermal supply account for a customer, setting service class and critical-infrastructure designation.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIsic3530SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISIC-3530 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    accountId: reqStr(),
-    accountName: reqStr(),
-    serviceClass: reqStr(),
-    isCriticalInfrastructure: reqBool(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -327,17 +363,17 @@ export const actionRegisterThermalSupplyAccount = defineCreateObjectAction({
   },
 });
 
-export const actionDispatchProvisioningOrder = defineCreateObjectAction({
-  objectType: objThermalProvisioningOrder,
-  apiName: "dispatch-provisioning-order",
-  displayName: "Dispatch Provisioning Order",
-  description: "Dispatch a thermal provisioning order to the distribution network after safety review clearance.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIsic3530ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISIC-3530 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    orderId: reqStr(),
-    requestedVolumeM3: reqDbl(),
-    requestedPressureBar: reqDbl(),
-    provisioningDate: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -346,74 +382,17 @@ export const actionDispatchProvisioningOrder = defineCreateObjectAction({
   },
 });
 
-export const actionInitiateThermalSuspension = defineCreateObjectAction({
-  objectType: objThermalSuspensionRecord,
-  apiName: "initiate-thermal-suspension",
-  displayName: "Initiate Thermal Suspension",
-  description: "Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIsic3530CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISIC-3530.",
   status: "active",
   parameterConfiguration: {
-    suspensionId: reqStr(),
-    suspensionReason: reqStr(),
-    lifeSupportClearance: reqBool(),
-    suspensionDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordMeterVerification = defineCreateObjectAction({
-  objectType: objMeterVerificationRecord,
-  apiName: "record-meter-verification",
-  displayName: "Record Meter Verification",
-  description: "Log a meter inspection and calibration result for a thermal supply point.",
-  status: "active",
-  parameterConfiguration: {
-    verificationId: reqStr(),
-    meterSerial: reqStr(),
-    verificationDate: reqTs(),
-    accuracyPercent: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEvaluateSafetyGate = defineCreateObjectAction({
-  objectType: objSafetyGateEvaluation,
-  apiName: "evaluate-safety-gate",
-  displayName: "Evaluate Safety Gate",
-  description: "Perform or record a hard safety gate evaluation for life-support or critical-infrastructure clearance.",
-  status: "active",
-  parameterConfiguration: {
-    evaluationId: reqStr(),
-    gateType: reqStr(),
-    evaluationResult: reqBool(),
-    evaluatorId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCaptureTelemetryReading = defineCreateObjectAction({
-  objectType: objThermalTelemetryReading,
-  apiName: "capture-telemetry-reading",
-  displayName: "Capture Telemetry Reading",
-  description: "Ingest a new telemetry data point from the distribution network sensors.",
-  status: "active",
-  parameterConfiguration: {
-    readingId: reqStr(),
-    sensorId: reqStr(),
-    temperatureCelsius: reqDbl(),
-    pressureBar: reqDbl(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

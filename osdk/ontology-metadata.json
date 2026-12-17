@@ -1,16 +1,43 @@
 {
   "actionTypes": {
-    "capture-telemetry-reading": {
-      "apiName": "capture-telemetry-reading",
-      "description": "Ingest a new telemetry data point from the distribution network sensors.",
-      "displayName": "Capture Telemetry Reading",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISIC-3530 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "ThermalTelemetryReading",
+          "objectTypeApiName": "Isic3530SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -56,15 +83,6 @@
             }
           }
         },
-        "flowRateM3PerHour": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FlowRateM3PerHour",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -100,57 +118,48 @@
             }
           }
         },
-        "orderId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "pressureBar": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PressureBar",
-          "required": true,
-          "typeClasses": []
-        },
-        "readingId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReadingId",
-          "required": true,
-          "typeClasses": []
-        },
-        "readingTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReadingTimestamp",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "sensorId": {
+        "revisionLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SensorId",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "temperatureCelsius": {
+        "schemeEntryId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TemperatureCelsius",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -173,26 +182,35 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.capture-telemetry-reading",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "dispatch-provisioning-order": {
-      "apiName": "dispatch-provisioning-order",
-      "description": "Dispatch a thermal provisioning order to the distribution network after safety review clearance.",
-      "displayName": "Dispatch Provisioning Order",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISIC-3530.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "ThermalProvisioningOrder",
+          "objectTypeApiName": "Isic3530CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "accountId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AccountId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
           "required": false,
           "typeClasses": []
         },
@@ -205,13 +223,13 @@
           "required": true,
           "typeClasses": []
         },
-        "dispatched": {
+        "crosswalkEdgeId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Dispatched",
-          "required": false,
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,49 +303,49 @@
             }
           }
         },
-        "orderId": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderId",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "provisioningDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ProvisioningDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "requestedPressureBar": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RequestedPressureBar",
-          "required": true,
-          "typeClasses": []
-        },
-        "requestedVolumeM3": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RequestedVolumeM3",
-          "required": true,
-          "typeClasses": []
-        },
-        "safetyReviewRequired": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SafetyReviewRequired",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -349,387 +367,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.dispatch-provisioning-order",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "evaluate-safety-gate": {
-      "apiName": "evaluate-safety-gate",
-      "description": "Perform or record a hard safety gate evaluation for life-support or critical-infrastructure clearance.",
-      "displayName": "Evaluate Safety Gate",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISIC-3530 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "SafetyGateEvaluation",
+          "objectTypeApiName": "Isic3530ConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "evaluationId": {
+        "canonicalLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvaluationId",
+          "displayName": "CanonicalLabel",
           "required": true,
           "typeClasses": []
         },
-        "evaluationResult": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EvaluationResult",
-          "required": true,
-          "typeClasses": []
-        },
-        "evaluationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluationTimestamp",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "evaluatorId": {
+        "classificationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvaluatorId",
+          "displayName": "ClassificationCode",
           "required": true,
           "typeClasses": []
         },
-        "executionMode": {
+        "conceptNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateType",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "overrideAuthorized": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "OverrideAuthorized",
-          "required": false,
-          "typeClasses": []
-        },
-        "suspensionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuspensionId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.evaluate-safety-gate",
-      "status": "ACTIVE"
-    },
-    "initiate-thermal-suspension": {
-      "apiName": "initiate-thermal-suspension",
-      "description": "Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation.",
-      "displayName": "Initiate Thermal Suspension",
-      "operations": [
-        {
-          "objectTypeApiName": "ThermalSuspensionRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "accountId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AccountId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lifeSupportClearance": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "LifeSupportClearance",
-          "required": true,
-          "typeClasses": []
-        },
-        "reconnectionEligible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ReconnectionEligible",
-          "required": false,
-          "typeClasses": []
-        },
-        "safetyGatePassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SafetyGatePassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "suspensionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SuspensionDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "suspensionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuspensionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "suspensionReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuspensionReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.initiate-thermal-suspension",
-      "status": "ACTIVE"
-    },
-    "record-meter-verification": {
-      "apiName": "record-meter-verification",
-      "description": "Log a meter inspection and calibration result for a thermal supply point.",
-      "displayName": "Record Meter Verification",
-      "operations": [
-        {
-          "objectTypeApiName": "MeterVerificationRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "accountId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AccountId",
-          "required": false,
-          "typeClasses": []
-        },
-        "accuracyPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AccuracyPercent",
+          "displayName": "ConceptNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -813,216 +497,49 @@
             }
           }
         },
-        "meterSerial": {
+        "hierarchyDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeterSerial",
-          "required": true,
-          "typeClasses": []
-        },
-        "nextVerificationDue": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "NextVerificationDue",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "passed": {
+        "parentConceptCode": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Passed",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verificationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerificationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "verificationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationId",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-meter-verification",
-      "status": "ACTIVE"
-    },
-    "register-thermal-supply-account": {
-      "apiName": "register-thermal-supply-account",
-      "description": "Create a new thermal supply account for a customer, setting service class and critical-infrastructure designation.",
-      "displayName": "Register Thermal Supply Account",
-      "operations": [
-        {
-          "objectTypeApiName": "ThermalSupplyAccount",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "accountId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AccountId",
-          "required": true,
-          "typeClasses": []
-        },
-        "accountName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AccountName",
-          "required": true,
-          "typeClasses": []
-        },
-        "activeStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ActiveStatus",
+          "displayName": "SchemeEntryId",
           "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "intakeDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IntakeDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "isCriticalInfrastructure": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCriticalInfrastructure",
-          "required": true,
-          "typeClasses": []
-        },
-        "serviceClass": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ServiceClass",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1044,123 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-thermal-supply-account",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "MeterVerificationRecord": {
+    "Isic3530ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,47 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "account",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "account",
-          "foreignKeyPropertyApiName": "accountId",
-          "linkTypeRid": "ri.ThermalSupplyAccount.account-has-meter-verification.MeterVerificationRecord",
-          "objectTypeApiName": "ThermalSupplyAccount",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic3530SchemeEntry.scheme-to-concept-nodes.Isic3530ConceptNode",
+          "objectTypeApiName": "Isic3530SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isic3530ConceptNode.concept-to-crosswalk-edges.Isic3530CrosswalkEdge",
+          "objectTypeApiName": "Isic3530CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "MeterVerificationRecord",
+        "apiName": "Isic3530ConceptNode",
         "datasources": [],
-        "description": "A record of meter inspection, calibration, and accuracy verification for a thermal supply point.",
-        "displayName": "Meter Verification Record",
+        "description": "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+        "displayName": "ISIC-3530 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verificationId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "accountId": {
+          "canonicalLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountId",
-            "rid": "ri.MeterVerificationRecord.accountId",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isic3530ConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "accuracyPercent": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AccuracyPercent",
-            "rid": "ri.MeterVerificationRecord.accuracyPercent",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic3530ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isic3530ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic3530ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1221,7 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.MeterVerificationRecord.createdAt",
+            "rid": "ri.Isic3530ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1233,7 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.MeterVerificationRecord.egressPermitted",
+            "rid": "ri.Isic3530ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1245,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.MeterVerificationRecord.executionMode",
+            "rid": "ri.Isic3530ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1257,43 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.MeterVerificationRecord.governanceStatus",
+            "rid": "ri.Isic3530ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meterSerial": {
+          "hierarchyDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isic3530ConceptNode.hierarchyDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeterSerial",
-            "rid": "ri.MeterVerificationRecord.meterSerial",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic3530ConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nextVerificationDue": {
+          "parentConceptCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "NextVerificationDue",
-            "rid": "ri.MeterVerificationRecord.nextVerificationDue",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isic3530ConceptNode.parentConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passed": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Passed",
-            "rid": "ri.MeterVerificationRecord.passed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic3530ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic3530ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1305,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.MeterVerificationRecord.updatedAt",
+            "rid": "ri.Isic3530ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1317,31 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.MeterVerificationRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verificationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerificationDate",
-            "rid": "ri.MeterVerificationRecord.verificationDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verificationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationId",
-            "rid": "ri.MeterVerificationRecord.verificationId",
+            "rid": "ri.Isic3530ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1349,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MeterVerificationRecord",
+        "rid": "ri.Isic3530ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "verificationId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SafetyGateEvaluation": {
+    "Isic3530CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,35 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "suspensionRecord",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "suspensionRecord",
-          "foreignKeyPropertyApiName": "suspensionId",
-          "linkTypeRid": "ri.ThermalSuspensionRecord.suspension-requires-safety-evaluation.SafetyGateEvaluation",
-          "objectTypeApiName": "ThermalSuspensionRecord",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isic3530ConceptNode.concept-to-crosswalk-edges.Isic3530CrosswalkEdge",
+          "objectTypeApiName": "Isic3530ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SafetyGateEvaluation",
+        "apiName": "Isic3530CrosswalkEdge",
         "datasources": [],
-        "description": "An evaluation record for hard safety gates that prevent disconnection of critical infrastructure, including life-support and emergency-service checks.",
-        "displayName": "Safety Gate Evaluation",
+        "description": "Deterministic typed crosswalk link connecting ISIC-3530 concepts to external registries.",
+        "displayName": "ISIC-3530 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "evaluationId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic3530CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic3530CrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SafetyGateEvaluation.createdAt",
+            "rid": "ri.Isic3530CrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isic3530CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1407,55 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SafetyGateEvaluation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evaluationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvaluationId",
-            "rid": "ri.SafetyGateEvaluation.evaluationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evaluationResult": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EvaluationResult",
-            "rid": "ri.SafetyGateEvaluation.evaluationResult",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evaluationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EvaluationTimestamp",
-            "rid": "ri.SafetyGateEvaluation.evaluationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evaluatorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvaluatorId",
-            "rid": "ri.SafetyGateEvaluation.evaluatorId",
+            "rid": "ri.Isic3530CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1467,19 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SafetyGateEvaluation.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateType",
-            "rid": "ri.SafetyGateEvaluation.gateType",
+            "rid": "ri.Isic3530CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1491,31 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SafetyGateEvaluation.governanceStatus",
+            "rid": "ri.Isic3530CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "overrideAuthorized": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "OverrideAuthorized",
-            "rid": "ri.SafetyGateEvaluation.overrideAuthorized",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suspensionId": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SuspensionId",
-            "rid": "ri.SafetyGateEvaluation.suspensionId",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isic3530CrosswalkEdge.mappingRelation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic3530CrosswalkEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic3530CrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isic3530CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isic3530CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1527,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SafetyGateEvaluation.updatedAt",
+            "rid": "ri.Isic3530CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SafetyGateEvaluation.validationDigest",
+            "rid": "ri.Isic3530CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1547,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SafetyGateEvaluation",
+        "rid": "ri.Isic3530CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "evaluationId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ThermalProvisioningOrder": {
+    "Isic3530Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1565,43 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "account",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "account",
-          "foreignKeyPropertyApiName": "accountId",
-          "linkTypeRid": "ri.ThermalSupplyAccount.account-has-provisioning-order.ThermalProvisioningOrder",
-          "objectTypeApiName": "ThermalSupplyAccount",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "telemetryReadings",
-          "cardinality": "MANY",
-          "displayName": "telemetryReadings",
-          "linkTypeRid": "ri.ThermalProvisioningOrder.provisioning-order-generates-telemetry.ThermalTelemetryReading",
-          "objectTypeApiName": "ThermalTelemetryReading",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic3530SchemeEntry.scheme-to-receipts.Isic3530Receipt",
+          "objectTypeApiName": "Isic3530SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ThermalProvisioningOrder",
+        "apiName": "Isic3530Receipt",
         "datasources": [],
-        "description": "An order to provision steam or chilled-water supply to a thermal supply account, including volume, pressure, and duration parameters.",
-        "displayName": "Thermal Provisioning Order",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISIC-3530.",
+        "displayName": "ISIC-3530 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "orderId",
+        "primaryKey": "receiptId",
         "properties": {
-          "accountId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountId",
-            "rid": "ri.ThermalProvisioningOrder.accountId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic3530Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1613,19 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ThermalProvisioningOrder.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispatched": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Dispatched",
-            "rid": "ri.ThermalProvisioningOrder.dispatched",
+            "rid": "ri.Isic3530Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1637,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ThermalProvisioningOrder.egressPermitted",
+            "rid": "ri.Isic3530Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1649,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ThermalProvisioningOrder.executionMode",
+            "rid": "ri.Isic3530Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1661,67 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ThermalProvisioningOrder.governanceStatus",
+            "rid": "ri.Isic3530Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrderId",
-            "rid": "ri.ThermalProvisioningOrder.orderId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic3530Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provisioningDate": {
+          "receiptId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProvisioningDate",
-            "rid": "ri.ThermalProvisioningOrder.provisioningDate",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isic3530Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedPressureBar": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RequestedPressureBar",
-            "rid": "ri.ThermalProvisioningOrder.requestedPressureBar",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic3530Receipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedVolumeM3": {
+          "rootCid": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RequestedVolumeM3",
-            "rid": "ri.ThermalProvisioningOrder.requestedVolumeM3",
+            "displayName": "RootCid",
+            "rid": "ri.Isic3530Receipt.rootCid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "safetyReviewRequired": {
+          "schemeEntryId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SafetyReviewRequired",
-            "rid": "ri.ThermalProvisioningOrder.safetyReviewRequired",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic3530Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isic3530Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1733,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ThermalProvisioningOrder.updatedAt",
+            "rid": "ri.Isic3530Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1745,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ThermalProvisioningOrder.validationDigest",
+            "rid": "ri.Isic3530Receipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isic3530Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1753,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ThermalProvisioningOrder",
+        "rid": "ri.Isic3530Receipt",
         "status": "ACTIVE",
-        "titleProperty": "orderId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ThermalSupplyAccount": {
+    "Isic3530SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1771,74 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "meterVerifications",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "meterVerifications",
-          "linkTypeRid": "ri.ThermalSupplyAccount.account-has-meter-verification.MeterVerificationRecord",
-          "objectTypeApiName": "MeterVerificationRecord",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isic3530SchemeEntry.scheme-to-concept-nodes.Isic3530ConceptNode",
+          "objectTypeApiName": "Isic3530ConceptNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "provisioningOrders",
+          "apiName": "persistenceReceipts",
           "cardinality": "MANY",
-          "displayName": "provisioningOrders",
-          "linkTypeRid": "ri.ThermalSupplyAccount.account-has-provisioning-order.ThermalProvisioningOrder",
-          "objectTypeApiName": "ThermalProvisioningOrder",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isic3530SchemeEntry.scheme-to-receipts.Isic3530Receipt",
+          "objectTypeApiName": "Isic3530Receipt",
           "status": "ACTIVE"
         },
         {
-          "apiName": "suspensionRecords",
-          "cardinality": "MANY",
-          "displayName": "suspensionRecords",
-          "linkTypeRid": "ri.ThermalSupplyAccount.account-has-suspension-record.ThermalSuspensionRecord",
-          "objectTypeApiName": "ThermalSuspensionRecord",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic3530-to-repository-anchor.Isic3530SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic3530-to-canonical-parent.Isic3530SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ThermalSupplyAccount",
+        "apiName": "Isic3530SchemeEntry",
         "datasources": [],
-        "description": "A customer account for steam or chilled-water distribution service under ISIC 3530, tracking intake status, service class, and critical-infrastructure designation.",
-        "displayName": "Thermal Supply Account",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-3530).",
+        "displayName": "ISIC-3530 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "accountId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "accountId": {
+          "canonicalParentScheme": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountId",
-            "rid": "ri.ThermalSupplyAccount.accountId",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isic3530SchemeEntry.canonicalParentScheme",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "accountName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountName",
-            "rid": "ri.ThermalSupplyAccount.accountName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic3530SchemeEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "activeStatus": {
+          "codebookDigest": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ActiveStatus",
-            "rid": "ri.ThermalSupplyAccount.activeStatus",
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isic3530SchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -1850,7 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ThermalSupplyAccount.createdAt",
+            "rid": "ri.Isic3530SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1862,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ThermalSupplyAccount.egressPermitted",
+            "rid": "ri.Isic3530SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1874,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ThermalSupplyAccount.executionMode",
+            "rid": "ri.Isic3530SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1886,43 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ThermalSupplyAccount.governanceStatus",
+            "rid": "ri.Isic3530SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "intakeDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IntakeDate",
-            "rid": "ri.ThermalSupplyAccount.intakeDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isCriticalInfrastructure": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCriticalInfrastructure",
-            "rid": "ri.ThermalSupplyAccount.isCriticalInfrastructure",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "serviceClass": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceClass",
-            "rid": "ri.ThermalSupplyAccount.serviceClass",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic3530SchemeEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic3530SchemeEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isic3530SchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Isic3530SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic3530SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1934,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ThermalSupplyAccount.updatedAt",
+            "rid": "ri.Isic3530SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1946,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ThermalSupplyAccount.validationDigest",
+            "rid": "ri.Isic3530SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1954,205 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ThermalSupplyAccount",
+        "rid": "ri.Isic3530SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "accountId"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ThermalSuspensionRecord": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "account",
-          "cardinality": "ONE",
-          "displayName": "account",
-          "foreignKeyPropertyApiName": "accountId",
-          "linkTypeRid": "ri.ThermalSupplyAccount.account-has-suspension-record.ThermalSuspensionRecord",
-          "objectTypeApiName": "ThermalSupplyAccount",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "safetyEvaluations",
+          "apiName": "isic3530GovernedRecords",
           "cardinality": "MANY",
-          "displayName": "safetyEvaluations",
-          "linkTypeRid": "ri.ThermalSuspensionRecord.suspension-requires-safety-evaluation.SafetyGateEvaluation",
-          "objectTypeApiName": "SafetyGateEvaluation",
+          "displayName": "isic3530GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic3530-to-repository-anchor.Isic3530SchemeEntry",
+          "objectTypeApiName": "Isic3530SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ThermalSuspensionRecord",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A record of thermal supply suspension or disconnection, including safety gate evaluation and life-support clearance checks.",
-        "displayName": "Thermal Suspension Record",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "suspensionId",
+        "primaryKey": "repoId",
         "properties": {
-          "accountId": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountId",
-            "rid": "ri.ThermalSuspensionRecord.accountId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ThermalSuspensionRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ThermalSuspensionRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ThermalSuspensionRecord.executionMode",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ThermalSuspensionRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lifeSupportClearance": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "LifeSupportClearance",
-            "rid": "ri.ThermalSuspensionRecord.lifeSupportClearance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reconnectionEligible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ReconnectionEligible",
-            "rid": "ri.ThermalSuspensionRecord.reconnectionEligible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "safetyGatePassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "SafetyGatePassed",
-            "rid": "ri.ThermalSuspensionRecord.safetyGatePassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suspensionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SuspensionDate",
-            "rid": "ri.ThermalSuspensionRecord.suspensionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suspensionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SuspensionId",
-            "rid": "ri.ThermalSuspensionRecord.suspensionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suspensionReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SuspensionReason",
-            "rid": "ri.ThermalSuspensionRecord.suspensionReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ThermalSuspensionRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ThermalSuspensionRecord.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2160,197 +1614,56 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ThermalSuspensionRecord",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "suspensionId"
+        "titleProperty": "repoId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ThermalTelemetryReading": {
+    "oac.BunruiTaikeiScheme": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "provisioningOrder",
-          "cardinality": "ONE",
-          "displayName": "provisioningOrder",
-          "foreignKeyPropertyApiName": "orderId",
-          "linkTypeRid": "ri.ThermalProvisioningOrder.provisioning-order-generates-telemetry.ThermalTelemetryReading",
-          "objectTypeApiName": "ThermalProvisioningOrder",
+          "apiName": "isic3530SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isic3530SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic3530-to-canonical-parent.Isic3530SchemeEntry",
+          "objectTypeApiName": "Isic3530SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ThermalTelemetryReading",
+        "apiName": "oac.BunruiTaikeiScheme",
         "datasources": [],
-        "description": "A telemetry data point recording temperature, pressure, flow rate, or heat-recovery metrics from the distribution network.",
-        "displayName": "Thermal Telemetry Reading",
+        "displayName": "Bunrui Taikei Scheme",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "readingId",
+        "primaryKey": "schemeId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ThermalTelemetryReading.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ThermalTelemetryReading.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "canonicalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ThermalTelemetryReading.executionMode",
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flowRateM3PerHour": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FlowRateM3PerHour",
-            "rid": "ri.ThermalTelemetryReading.flowRateM3PerHour",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
+          "schemeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ThermalTelemetryReading.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "orderId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OrderId",
-            "rid": "ri.ThermalTelemetryReading.orderId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pressureBar": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PressureBar",
-            "rid": "ri.ThermalTelemetryReading.pressureBar",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "readingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReadingId",
-            "rid": "ri.ThermalTelemetryReading.readingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "readingTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReadingTimestamp",
-            "rid": "ri.ThermalTelemetryReading.readingTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sensorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SensorId",
-            "rid": "ri.ThermalTelemetryReading.sensorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "temperatureCelsius": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TemperatureCelsius",
-            "rid": "ri.ThermalTelemetryReading.temperatureCelsius",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ThermalTelemetryReading.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ThermalTelemetryReading.validationDigest",
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
             "status": {
               "type": "active"
             },
@@ -2358,59 +1671,55 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ThermalTelemetryReading",
+        "rid": "ri.oac.BunruiTaikeiScheme",
         "status": "ACTIVE",
-        "titleProperty": "readingId"
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsic3530",
-    "description": "Ontology for ISIC Rev.5 3530 steam and air conditioning supply operations covering customer intake, meter verification, thermal provisioning, safety-gated suspension, and telemetry recording.",
-    "displayName": "Community Thermal Supply Distribution Ontology",
+    "description": "ISIC-3530: cloud-itonami-isic-3530",
+    "displayName": "ISIC-3530 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-353-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateThermalSuspension {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accountId: {
-      displayName: 'AccountId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -22,6 +28,12 @@ export namespace initiateThermalSuspension {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,38 +53,32 @@ export namespace initiateThermalSuspension {
       nullable: false;
       type: 'string';
     };
-    lifeSupportClearance: {
-      displayName: 'LifeSupportClearance';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    reconnectionEligible: {
-      displayName: 'ReconnectionEligible';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    safetyGatePassed: {
-      displayName: 'SafetyGatePassed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    suspensionDate: {
-      displayName: 'SuspensionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    suspensionId: {
-      displayName: 'SuspensionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    suspensionReason: {
-      displayName: 'SuspensionReason';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,12 +98,16 @@ export namespace initiateThermalSuspension {
   };
 
   /**
-   * Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation.
+   * Record a verified crosswalk edge from ISIC-3530.
    */
   export interface Params {
-    readonly accountId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +115,15 @@ export namespace initiateThermalSuspension {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lifeSupportClearance: ActionParam.PrimitiveType<'boolean'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly reconnectionEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly safetyGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly suspensionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly suspensionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly suspensionReason: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace initiateThermalSuspension {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation.
+     * Record a verified crosswalk edge from ISIC-3530.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateThermalSuspension.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateThermalSuspension.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation.
+ * Record a verified crosswalk edge from ISIC-3530.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [accountId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} lifeSupportClearance
- * @param {ActionParam.PrimitiveType<"boolean">} [reconnectionEligible]
- * @param {ActionParam.PrimitiveType<"boolean">} [safetyGatePassed]
- * @param {ActionParam.PrimitiveType<"timestamp">} suspensionDate
- * @param {ActionParam.PrimitiveType<"string">} suspensionId
- * @param {ActionParam.PrimitiveType<"string">} suspensionReason
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateThermalSuspension extends ActionDefinition<initiateThermalSuspension.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateThermalSuspension';
-    description: 'Initiate a suspension or disconnection of thermal supply, triggering hard safety gate evaluation.';
-    displayName: 'Initiate Thermal Suspension';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-3530.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ThermalSuspensionRecord: {
+      Isic3530CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateThermalSuspension.ParamsDefinition;
-    rid: 'ri.action.initiate-thermal-suspension';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-thermal-suspension';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: initiateThermalSuspension.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'initiateThermalSuspension';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'initiate-thermal-suspension';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateThermalSuspension: initiateThermalSuspension = {
-  apiName: 'initiateThermalSuspension',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'initiate-thermal-suspension',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
